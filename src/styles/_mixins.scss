@@ -1,0 +1,68 @@
+@import 'variables';
+
+// Mixins for themes
+@mixin tc-tree-view-theme($colors) {
+  @each $name, $value in $colors {
+    --tc-tree-view-#{$name}-color: #{$value};
+  }
+}
+
+// Animation mixins
+@mixin tc-tree-view-fade-in {
+  @keyframes tc-tree-view-fadeIn {
+    from {
+      opacity: 0;
+      transform: translate(-50%, -100%) scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: translate(-50%, -100%) scale(1);
+    }
+  }
+}
+
+// Button mixins
+@mixin tc-tree-view-button-base {
+  border: 1px solid var(--tc-tree-view-border-color);
+  background: var(--tc-tree-view-background);
+  border-radius: $tc-tree-view-border-radius-sm;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  color: var(--tc-tree-view-text-primary);
+  transition: $tc-tree-view-transition-fast;
+  
+  &:hover {
+    background: var(--tc-tree-view-surface);
+    border-color: var(--tc-tree-view-primary-color);
+    color: var(--tc-tree-view-primary-color);
+  }
+}
+
+// Node circle mixins
+@mixin tc-tree-view-node-circle($type: default) {
+  fill: var(--tc-tree-view-background);
+  stroke: var(--tc-tree-view-border-color);
+  stroke-width: 2;
+  transition: $tc-tree-view-transition;
+  
+  @if $type != default {
+    fill: var(--tc-tree-view-#{$type}-color);
+    stroke: var(--tc-tree-view-#{$type}-color);
+  }
+}
+
+// Responsive mixins
+@mixin tc-tree-view-mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin tc-tree-view-tablet {
+  @media (max-width: 1024px) {
+    @content;
+  }
+}

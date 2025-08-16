@@ -1,0 +1,62 @@
+{
+  "name": "tc-tree-view",
+  "version": "1.0.0",
+  "description": "A modern, responsive tree chart library with interactive nodes and custom popover support",
+  "main": "dist/tc-tree-view.js",
+  "module": "dist/tc-tree-view.esm.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist/",
+    "src/",
+    "README.md"
+  ],
+  "scripts": {
+    "clean": "rimraf dist",
+    "prebuild": "npm run clean",
+    "build:scss": "sass src/styles/index.scss dist/tc-tree-view.css --style=compressed",
+    "build:js": "rollup -c",
+    "postbuild": "echo Build completed! All files are in the dist/ folder",
+  "build": "npm run build:scss && npm run build:js",
+    "dev": "npm run build:scss && rollup -c -w",
+    "serve": "http-server dist -p 8080 -o",
+  "start": "npm run build && npm run serve",
+  "version:patch": "npm version patch",
+  "version:minor": "npm version minor",
+  "version:major": "npm version major",
+  "publish:dry": "npm pack --dry-run",
+  "publish": "npm run build && npm publish --access public",
+  "release:patch": "npm run version:patch && npm run publish",
+  "release:minor": "npm run version:minor && npm run publish",
+  "release:major": "npm run version:major && npm run publish"
+  },
+  "keywords": [
+    "tree",
+    "chart",
+    "organization",
+    "responsive",
+    "canvas",
+    "zoom",
+    "interactive",
+    "web-component"
+  ],
+  "author": "Varun Muppidi",
+  "license": "MIT",
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^15.2.3",
+    "@rollup/plugin-terser": "^0.4.4",
+    "copyfiles": "^2.4.1",
+    "http-server": "^14.1.1",
+    "rimraf": "^6.0.1",
+    "rollup": "^4.9.6",
+    "rollup-plugin-copy": "^3.5.0",
+    "sass": "^1.69.7"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codevakure/tc-tree-view.git"
+  },
+  "bugs": {
+    "url": "https://github.com/codevakure/tc-tree-view/issues"
+  },
+  "homepage": "https://github.com/codevakure/tc-tree-view#readme"
+}

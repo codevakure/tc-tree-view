@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TC Tree View - Example</title>
+    <link rel="stylesheet" href="tc-tree-view.css">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: #f8fafc;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #1e293b;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .demo-section {
+            margin-bottom: 40px;
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .demo-section h2 {
+            color: #2563eb;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+        
+        .tree-container {
+            height: 600px;
+            border: 2px solid #e2e8f0;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .controls {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border: 1px solid #d1d5db;
+            background: white;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .btn:hover {
+            background: #f3f4f6;
+            border-color: #2563eb;
+        }
+        
+        .btn.primary {
+            background: #2563eb;
+            color: white;
+            border-color: #2563eb;
+        }
+        
+        .btn.primary:hover {
+            background: #1d4ed8;
+        }
+        
+        .info-box {
+            background: #eff6ff;
+            border: 1px solid #dbeafe;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 20px 0;
+        }
+        
+        .info-box h3 {
+            color: #1e40af;
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        
+        .info-box p {
+            color: #1e40af;
+            margin: 0;
+            line-height: 1.5;
+        }
+        
+        .code-block {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 16px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+        
+        .theme-selector {
+            margin-bottom: 20px;
+        }
+        
+        .theme-selector label {
+            margin-right: 15px;
+            font-weight: 600;
+            color: #374151;
+        }
+        
+        .theme-selector input[type="radio"] {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TC Tree View Library Demo</h1>
+        
+        <div class="demo-section">
+            <h2>Interactive Organization Chart</h2>
+            
+            <div class="info-box">
+                <h3>Features Demonstrated:</h3>
+                <p>
+                    • Quadrant-based layout with responsive design<br>
+                    • Zoom in/out and pan functionality<br>
+                    • Node collapse/expand with smooth animations<br>
+                    • Structured node click events (with optional children)<br>
+                    • Different node types and colors<br>
+                    • Mobile-friendly touch controls
+                </p>
+            </div>
+            
+            <div class="theme-selector">
+                <label>Theme:</label>
+                <input type="radio" name="theme" value="light" checked> Light
+                <input type="radio" name="theme" value="dark"> Dark
+            </div>
+            
+            <div class="controls">
+                <button class="btn primary" onclick="loadSampleData()">Load Sample Data</button>
+                <button class="btn" onclick="addRandomNode()">Add Random Node</button>
+                <button class="btn" onclick="resetView()">Reset View</button>
+                <button class="btn" onclick="exportData()">Export Data</button>
+            </div>
+            
+            <div class="tree-container">
+                <tc-tree-view id="treeView"></tc-tree-view>
+            </div>
+        </div>
+        
+        <div class="demo-section">
+            <h2>Usage Examples</h2>
+            
+            <h3>1. Basic HTML Usage</h3>
+            <div class="code-block">
+&lt;!-- Include the CSS --&gt;
+&lt;link rel="stylesheet" href="tc-tree-view.css"&gt;
+
+&lt;!-- Include the JavaScript --&gt;
+&lt;script src="tc-tree-view.js"&gt;&lt;/script&gt;
+
+&lt;!-- Use the custom element --&gt;
+&lt;tc-tree-view id="myTree"&gt;&lt;/tc-tree-view&gt;
+
+&lt;script&gt;
+  const treeView = document.getElementById('myTree');
+  treeView.setData({
+    id: 'root',
+    name: 'CEO',
+    role: 'Chief Executive Officer',
+    type: 'primary',
+    children: [
+      {
+        id: 'cto',
+        name: 'John Doe',
+        role: 'CTO',
+        type: 'secondary',
+        quadrant: 'topRight'
+      }
+    ]
+  });
+&lt;/script&gt;
+            </div>
+            
+            <h3>2. React Usage</h3>
+            <div class="code-block">
+import React, { useEffect, useRef } from 'react';
+import { TCTreeView } from 'tc-tree-view';
+import 'tc-tree-view/dist/tc-tree-view.css';
+
+function TreeComponent({ data }) {
+  const treeRef = useRef();
+  
+  useEffect(() => {
+    if (treeRef.current && data) {
+      treeRef.current.setData(data);
+    }
+  }, [data]);
+  
+  return &lt;tc-tree-view ref={treeRef} /&gt;;
+}
+            </div>
+            
+            <h3>3. Angular Usage</h3>
+            <div class="code-block">
+// In your module
+import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
+
+@NgModule({
+  schemas: [CUSTOM_ELEMENTS_SCHEMA]
+})
+
+// In your component
+import 'tc-tree-view';
+
+@Component({
+  template: `
+    &lt;tc-tree-view 
+      #treeView
+      (nodeclick)="onNodeClick($event)"&gt;
+    &lt;/tc-tree-view&gt;
+  `
+})
+export class TreeComponent {
+  @ViewChild('treeView') treeView: any;
+  
+  ngAfterViewInit() {
+    this.treeView.nativeElement.setData(this.treeData);
+  }
+  
+  onNodeClick(event: any) {
+    console.log('Node clicked:', event.detail.node);
+  }
+}
+            </div>
+            
+            <h3>4. Data Structure Example</h3>
+            <div class="code-block" id="dataStructureExample">
+// Loading...
+            </div>
+        </div>
+    </div>
+
+    <script src="tc-tree-view.js"></script>
+    <script>
+        // Sample data for the tree
+        const sampleData = {
+            id: 'ceo',
+            name: 'Sarah Johnson',
+            role: 'Chief Executive Officer',
+            description: 'Visionary leader with 15+ years of experience in technology and business strategy.',
+            initials: 'SJ',
+            type: 'primary',
+            children: [
+                {
+                    id: 'cto',
+                    name: 'Mike Chen',
+                    role: 'Chief Technology Officer',
+                    description: 'Technology expert specializing in scalable architecture and innovation.',
+                    initials: 'MC',
+                    type: 'secondary',
+                    quadrant: 'topRight',
+                    children: [
+                        {
+                            id: 'dev1',
+                            name: 'Alex Rodriguez',
+                            role: 'Senior Developer',
+                            description: 'Full-stack developer with expertise in React and Node.js.',
+                            initials: 'AR',
+                            type: 'success'
+                        },
+                        {
+                            id: 'dev2',
+                            name: 'Emma Davis',
+                            role: 'Frontend Lead',
+                            description: 'UI/UX specialist focused on creating beautiful user experiences.',
+                            initials: 'ED',
+                            type: 'success'
+                        },
+                        {
+                            id: 'qa1',
+                            name: 'Noah Patel',
+                            role: 'QA Engineer',
+                            description: 'Ensures product quality through rigorous testing.',
+                            initials: 'NP',
+                            type: 'default'
+                        },
+                        {
+                            id: 'ops1',
+                            name: 'Sofia Kim',
+                            role: 'DevOps Engineer',
+                            description: 'Automation and CI/CD pipeline specialist.',
+                            initials: 'SK',
+                            type: 'default'
+                        }
+                    ]
+                },
+                {
+                    id: 'cfo',
+                    name: 'David Park',
+                    role: 'Chief Financial Officer',
+                    description: 'Financial strategist with expertise in corporate finance and risk management.',
+                    initials: 'DP',
+                    type: 'warning',
+                    quadrant: 'topLeft',
+                    children: [
+                        {
+                            id: 'accountant',
+                            name: 'Lisa Wang',
+                            role: 'Senior Accountant',
+                            description: 'Detail-oriented professional ensuring financial accuracy and compliance.',
+                            initials: 'LW',
+                            type: 'default'
+                        },
+                        {
+                            id: 'analyst1',
+                            name: 'Ethan Lee',
+                            role: 'Financial Analyst',
+                            description: 'Analytics and forecasting expert.',
+                            initials: 'EL',
+                            type: 'default'
+                        }
+                    ]
+                },
+                {
+                    id: 'cmo',
+                    name: 'Rachel Green',
+                    role: 'Chief Marketing Officer',
+                    description: 'Creative marketing leader driving brand growth and customer engagement.',
+                    initials: 'RG',
+                    type: 'error',
+                    quadrant: 'bottomLeft',
+                    children: [
+                        {
+                            id: 'designer',
+                            name: 'Tom Wilson',
+                            role: 'Creative Director',
+                            description: 'Innovative designer creating compelling visual narratives.',
+                            initials: 'TW',
+                            type: 'default'
+                        },
+                        {
+                            id: 'social',
+                            name: 'Maria Lopez',
+                            role: 'Social Media Manager',
+                            description: 'Digital native managing our online presence and community.',
+                            initials: 'ML',
+                            type: 'default'
+                        },
+                        {
+                            id: 'seo1',
+                            name: 'Oliver Smith',
+                            role: 'SEO Specialist',
+                            description: 'Search optimization and content strategy.',
+                            initials: 'OS',
+                            type: 'default'
+                        }
+                    ]
+                },
+                {
+                    id: 'hr',
+                    name: 'James Brown',
+                    role: 'Head of Human Resources',
+                    description: 'People-focused leader building great teams and culture.',
+                    initials: 'JB',
+                    type: 'secondary',
+                    quadrant: 'bottomRight',
+                    children: [
+                        {
+                            id: 'recruiter',
+                            name: 'Ana Silva',
+                            role: 'Senior Recruiter',
+                            description: 'Talent acquisition specialist finding the best people for our team.',
+                            initials: 'AS',
+                            type: 'default'
+                        },
+                        {
+                            id: 'hrgen1',
+                            name: 'Priya Gupta',
+                            role: 'HR Generalist',
+                            description: 'Employee relations and benefits management.',
+                            initials: 'PG',
+                            type: 'default'
+                        }
+                    ]
+                }
+            ]
+        };
+
+        // Get the tree view element
+        const treeView = document.getElementById('treeView');
+        
+        // Load initial data
+        function loadSampleData() {
+            treeView.setIncludeChildren(true);
+            treeView.setData(sampleData);
+        }
+        
+        // Add random node
+        function addRandomNode() {
+            const names = ['John Smith', 'Jane Doe', 'Bob Johnson', 'Alice Cooper', 'Charlie Brown'];
+            const roles = ['Manager', 'Analyst', 'Specialist', 'Coordinator', 'Assistant'];
+            const types = ['default', 'success', 'warning'];
+            
+            const randomName = names[Math.floor(Math.random() * names.length)];
+            const randomRole = roles[Math.floor(Math.random() * roles.length)];
+            const randomType = types[Math.floor(Math.random() * types.length)];
+            const initials = randomName.split(' ').map(n => n[0]).join('');
+            
+            // Find a random parent to add to
+            const currentData = treeView.data;
+            if (currentData) {
+                const allNodes = getAllNodes(currentData);
+                const randomParent = allNodes[Math.floor(Math.random() * allNodes.length)];
+                
+                if (!randomParent.children) {
+                    randomParent.children = [];
+                }
+                
+                randomParent.children.push({
+                    id: 'node_' + Date.now(),
+                    name: randomName,
+                    role: randomRole,
+                    description: `${randomRole} with specialized skills and experience.`,
+                    initials: initials,
+                    type: randomType
+                });
+                
+                treeView.setData(currentData);
+            }
+        }
+        
+        // Helper function to get all nodes
+        function getAllNodes(node) {
+            let nodes = [node];
+            if (node.children) {
+                node.children.forEach(child => {
+                    nodes = nodes.concat(getAllNodes(child));
+                });
+            }
+            return nodes;
+        }
+        
+        // Reset view
+        function resetView() {
+            treeView.resetView();
+        }
+        
+        // Export data
+        function exportData() {
+            const data = treeView.data;
+            if (data) {
+                const dataStr = JSON.stringify(data, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'tree-data.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+        
+        // Theme switcher
+        document.querySelectorAll('input[name="theme"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    treeView.setAttribute('theme', e.target.value);
+                }
+            });
+        });
+        
+        // Event listeners
+        treeView.addEventListener('nodeclick', (event) => {
+            console.log('Node clicked:', event.detail.node);
+            console.log('Includes children:', event.detail.includesChildren);
+        });
+        
+        // Update data structure example
+        document.getElementById('dataStructureExample').textContent = JSON.stringify(sampleData, null, 2);
+        
+        // Load initial data
+        loadSampleData();
+    </script>
+</body>
+</html>

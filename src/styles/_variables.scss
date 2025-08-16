@@ -1,0 +1,56 @@
+// Color palette
+$tc-tree-view-colors: (
+  primary: #2563eb,
+  secondary: #64748b,
+  accent: #f59e0b,
+  success: #10b981,
+  warning: #f59e0b,
+  error: #ef4444,
+  background: #ffffff,
+  surface: #f8fafc,
+  text-primary: #1e293b,
+  text-secondary: #64748b,
+  border: #e2e8f0,
+  line: #94a3b8
+);
+
+// Dark theme colors
+$tc-tree-view-colors-dark: (
+  background: #0f172a,
+  surface: #1e293b,
+  text-primary: #f1f5f9,
+  text-secondary: #94a3b8,
+  border: #334155,
+  line: #64748b
+);
+
+// Spacing
+$tc-tree-view-spacing: (
+  xs: 4px,
+  sm: 8px,
+  md: 12px,
+  lg: 16px,
+  xl: 20px,
+  xxl: 24px
+);
+
+// Sizes
+$tc-tree-view-node-size: 60px;
+$tc-tree-view-control-size: 32px;
+$tc-tree-view-control-size-mobile: 28px;
+
+// Transitions
+$tc-tree-view-transition: all 0.3s ease;
+$tc-tree-view-transition-fast: all 0.2s ease;
+
+// Shadows
+$tc-tree-view-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+$tc-tree-view-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+
+// Border radius
+$tc-tree-view-border-radius: 8px;
+$tc-tree-view-border-radius-sm: 6px;
+
+// Z-index
+$tc-tree-view-z-controls: 100;
+$tc-tree-view-z-popover: 1000;
